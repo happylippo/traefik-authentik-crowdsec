@@ -295,7 +295,7 @@ SecRule SERVER_NAME "@streq crowdsec.example.de" \
     setvar:'tx.allowed_methods=GET HEAD POST OPTIONS DELETE'"
 ```
 
-## CrowdSec AppSec: HTTP/3 erlauben
+## CrowdSec AppSec: HTTP/3 erlauben (entfällt bei der aktuellen Version)
 
 Der Stack enthält eine eigene CRS-Plugin-Regel, die HTTP/3 in der vorhandenen
 Protokollprüfung zulässt. Das Installationsskript kopiert
