@@ -104,6 +104,11 @@ while IFS= read -r -d '' sample; do
   copy_sample "$sample" "$destination"
 done < <(find data/traefik/dynamic_conf -maxdepth 1 -type f -name '*.sample' -print0)
 
+# Keep the TLS options file aligned with the current hardened defaults.
+if ! cmp -s data/traefik/dynamic_conf/tls.yml.sample data/traefik/dynamic_conf/tls.yml; then
+  cp data/traefik/dynamic_conf/tls.yml.sample data/traefik/dynamic_conf/tls.yml
+fi
+
 TZ_VALUE="$(sed -n 's/^TZ=//p' .env | head -n 1)"
 BOUNCER_KEY_VALUE="$(sed -n 's/^BOUNCER_KEY_TRAEFIK=//p' .env | head -n 1)"
 render_env_placeholders() {
