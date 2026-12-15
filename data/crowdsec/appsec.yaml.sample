@@ -1,7 +1,7 @@
 appsec_configs:
   - crowdsecurity/appsec-default
   - crowdsecurity/appsec-bot-*
-  - crowdsecurity/crs-inband
+  - crowdsecurity/crs-4.31-inband
 
 labels:
   type: appsec
