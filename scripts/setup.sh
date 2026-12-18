@@ -91,7 +91,7 @@ copy_sample data/crowdsec/appsec.yaml.sample data/crowdsec/appsec.yaml
 copy_sample data/traefik/.env.sample data/traefik/.env
 
 # Migrate existing installations to the current Traefik and CrowdSec settings.
-sed -i '/^    bouncer:$/,/^[^[:space:]]/ s/^\([[:space:]]*version:[[:space:]]*\).*/\1v1.8.4/' data/traefik/traefik.yml
+sed -i '/^    bouncer:$/,/^[^[:space:]]/ s/^\([[:space:]]*version:[[:space:]]*\).*/\1v1.8.5/' data/traefik/traefik.yml
 sed -i 's/^TRAEFIK_TAG=v3\.7$/TRAEFIK_TAG=v3.8/' .env
 sed -i 's|crowdsecurity/appsec-crs-inband|crowdsecurity/crs-4.31-inband|g' data/crowdsec/.env
 sed -i 's|crowdsecurity/crs-inband|crowdsecurity/crs-4.31-inband|g' data/crowdsec/appsec.yaml
