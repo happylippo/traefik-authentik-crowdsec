@@ -82,6 +82,19 @@ copy_sample data/traefik/traefik.yml.sample data/traefik/traefik.yml
 # Migrate existing installations to the shared Traefik proxy network.
 sed -i -E 's/^([[:space:]]*network:[[:space:]]*")socket_proxy("[[:space:]]*)$/\1proxy\2/' data/traefik/traefik.yml
 sed -i -E 's/^([[:space:]]*network:[[:space:]]*)socket_proxy([[:space:]]*)$/\1proxy\2/' data/traefik/traefik.yml
+
+# Enable strict handling of HTTP serversTransport TLS options in existing configs.
+tls_transport_option="  strictHTTPServersTransport: true"
+traefik_config="data/traefik/traefik.yml"
+if ! grep -Fqx -- "$tls_transport_option" "$traefik_config"; then
+  if grep -Fqx -- "  strictTLSOptions: true" "$traefik_config"; then
+    sed -i '/^  strictTLSOptions: true$/a\  strictHTTPServersTransport: true' "$traefik_config"
+  elif grep -Eq '^core:[[:space:]]*$' "$traefik_config"; then
+    sed -i '/^core:[[:space:]]*$/a\  strictHTTPServersTransport: true' "$traefik_config"
+  else
+    printf '\ncore:\n  strictHTTPServersTransport: true\n' >> "$traefik_config"
+  fi
+fi
 copy_sample data/crowdsec/.env.sample data/crowdsec/.env
 
 # CrowdSec reads mounted log files and does not need Docker API access.
