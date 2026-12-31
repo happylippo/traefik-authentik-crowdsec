@@ -79,6 +79,9 @@ copy_sample() {
 }
 
 copy_sample data/traefik/traefik.yml.sample data/traefik/traefik.yml
+# Migrate existing installations to the shared Traefik proxy network.
+sed -i -E 's/^([[:space:]]*network:[[:space:]]*")socket_proxy("([[:space:]]*)$/\1proxy\2/' data/traefik/traefik.yml
+sed -i -E 's/^([[:space:]]*network:[[:space:]]*)socket_proxy([[:space:]]*)$/\1proxy\2/' data/traefik/traefik.yml
 copy_sample data/crowdsec/.env.sample data/crowdsec/.env
 
 # CrowdSec reads mounted log files and does not need Docker API access.
