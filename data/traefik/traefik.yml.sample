@@ -3,6 +3,7 @@ api:
 
 core:
   strictTLSOptions: true
+  strictHTTPServersTransport: true
 
 metrics:
   prometheus:
