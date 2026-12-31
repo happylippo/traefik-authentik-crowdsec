@@ -104,9 +104,44 @@ while IFS= read -r -d '' sample; do
   copy_sample "$sample" "$destination"
 done < <(find data/traefik/dynamic_conf -maxdepth 1 -type f -name '*.sample' -print0)
 
-# Keep the TLS options file aligned with the current hardened defaults.
-if ! cmp -s data/traefik/dynamic_conf/tls.yml.sample data/traefik/dynamic_conf/tls.yml; then
-  cp data/traefik/dynamic_conf/tls.yml.sample data/traefik/dynamic_conf/tls.yml
+# Check the active TLS file for all required TLS 1.3 and PQ curve settings.
+# Back up any existing file before replacing it with the maintained sample.
+tls_file="data/traefik/dynamic_conf/tls.yml"
+tls_sample="data/traefik/dynamic_conf/tls.yml.sample"
+tls_required=(
+  "minVersion: VersionTLS13"
+  "curvePreferences:"
+  "- X25519MLKEM768"
+  "- SecP256r1MLKEM768"
+  "- SecP384r1MLKEM1024"
+  "- CurveP521"
+  "- CurveP384"
+)
+
+tls_missing=false
+if [[ ! -f "$tls_file" ]]; then
+  tls_missing=true
+else
+  for required_value in "${tls_required[@]}"; do
+    if ! grep -Fq -- "$required_value" "$tls_file"; then
+      tls_missing=true
+      break
+    fi
+  done
+fi
+
+if [[ "$tls_missing" == "true" ]]; then
+  if [[ -f "$tls_file" ]]; then
+    backup_file="${tls_file}.bak.$(date +%Y%m%d-%H%M%S)"
+    cp -a "$tls_file" "$backup_file"
+    echo "TLS-Konfiguration enthält nicht alle geforderten Werte. Backup: $backup_file"
+  else
+    echo "TLS-Konfiguration fehlt. Erstelle sie aus dem Sample."
+  fi
+  cp "$tls_sample" "$tls_file"
+  echo "TLS-Konfiguration auf die gehärteten TLS-1.3/PQ-Defaults gesetzt."
+else
+  echo "TLS-Konfiguration enthält alle geforderten TLS-1.3/PQ-Werte."
 fi
 
 TZ_VALUE="$(sed -n 's/^TZ=//p' .env | head -n 1)"
