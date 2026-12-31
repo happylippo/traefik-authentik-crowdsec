@@ -63,7 +63,7 @@ providers:
   docker:
     endpoint: "tcp://socket-proxy:2375"
     exposedByDefault: false
-    network: "socket_proxy"
+    network: "proxy"
   file:
     directory: "/etc/traefik/dynamic_conf"
     watch: true
