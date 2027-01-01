@@ -2,6 +2,7 @@ tls:
   options:
     default:
       minVersion: VersionTLS13
+      sniStrict: true
       curvePreferences:
         - X25519MLKEM768
         - SecP256r1MLKEM768
