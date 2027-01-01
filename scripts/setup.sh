@@ -126,6 +126,7 @@ tls_file="data/traefik/dynamic_conf/tls.yml"
 tls_sample="data/traefik/dynamic_conf/tls.yml.sample"
 tls_required=(
   "minVersion: VersionTLS13"
+  "sniStrict: true"
   "curvePreferences:"
   "- X25519MLKEM768"
   "- SecP256r1MLKEM768"
