@@ -67,6 +67,7 @@ acme_desec.json
 acme.json
 !.sample
 allowlist.txt
+*.yml.bak.*
 
 docs/
 docs/images/authentik-forward-auth
